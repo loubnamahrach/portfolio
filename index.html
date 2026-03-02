@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loubna Mahrach · portfolio créatif</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* RESET & VARIABLES */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #131b2b;
+      --primary: #64b5f6;
+      --primary-glow: #90caf9;
+      --text-light: #eaeef5;
+      --text-dim: #a9b7d0;
+      --accent-1: #bb86fc;
+      --accent-2: #5cd6c0;
+      --border-glow: rgba(100, 181, 246, 0.2);
+      --card-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-light);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--accent-1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* ===== BOUTON DOWNLOAD CV ===== */
+    .btn-cv {
+      background: rgba(100, 181, 246, 0.1);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: 0.25s;
+      cursor: pointer;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+      text-decoration: none;
+    }
+
+    .btn-cv i {
+      font-size: 1.1rem;
+    }
+
+    .btn-cv:hover {
+      background: var(--primary);
+      color: #0b0f19;
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: 2.5rem 0 4rem 0;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(to right, #ffffff, var(--primary-glow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content .highlight {
+      color: var(--primary);
+      font-size: 1.6rem;
+      font-weight: 400;
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content p {
+      color: var(--text-dim);
+      font-size: 1.2rem;
+      max-width: 550px;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      color: var(--text-dim);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    .hero-visual {
+      flex: 1 1 300px;
+      background: radial-gradient(circle at 30% 50%, var(--bg-card), transparent 70%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .code-illustration {
+      font-size: 6rem;
+      opacity: 0.8;
+      color: var(--primary);
+      filter: drop-shadow(0 0 20px var(--primary));
+      background: var(--bg-card);
+      padding: 1.8rem;
+      border-radius: 60% 40% 40% 60% / 60% 30% 70% 40%;
+      border: 1px solid var(--border-glow);
+      animation: morph 8s infinite;
+    }
+
+    @keyframes morph {
+      0% { border-radius: 60% 40% 40% 60% / 60% 30% 70% 40%; }
+      50% { border-radius: 40% 60% 60% 40% / 40% 60% 40% 60%; }
+      100% { border-radius: 60% 40% 40% 60% / 60% 30% 70% 40%; }
+    }
+
+    /* ===== SECTION TITRE ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0 2rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, white, var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-header i {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    /* ===== PROJETS GRILLE ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: 2rem;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(100, 181, 246, 0.1);
+      transition: 0.3s ease;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(4px);
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 30px 40px -20px #64b5f6;
+    }
+
+    .project-icon {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .project-tags span {
+      background: rgba(100, 181, 246, 0.1);
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--primary-glow);
+      border: 1px solid var(--border-glow);
+    }
+
+    /* ===== COMPÉTENCES ===== */
+    .skills-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 3rem 0;
+    }
+
+    .skill-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      transition: 0.2s;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    .skill-bubble:hover {
+      border-color: var(--primary);
+      color: white;
+      transform: scale(1.02);
+      box-shadow: 0 0 15px var(--primary);
+    }
+
+    /* ===== FORMATION (cartes distinctes) ===== */
+    .formation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .formation-card {
+      background: var(--bg-card);
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      border-left: 4px solid var(--accent-2);
+      transition: 0.2s;
+    }
+
+    .formation-card:hover {
+      transform: translateX(6px);
+      border-left-color: var(--primary);
+    }
+
+    .formation-card h4 {
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 0.3rem;
+    }
+
+    .formation-place {
+      color: var(--accent-2);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .formation-date {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .formation-mention {
+      display: inline-block;
+      background: rgba(92, 214, 192, 0.15);
+      color: var(--accent-2);
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== EXPERIENCES (avec logos) ===== */
+    .experiences-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border-radius: 1.8rem;
+      padding: 1.8rem;
+      border-left: 4px solid var(--primary);
+      transition: 0.2s;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px -10px var(--primary);
+    }
+
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .company-logo {
+      width: 48px;
+      height: 48px;
+      background: rgba(100, 181, 246, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--primary);
+      border: 1px solid var(--border-glow);
+    }
+
+    .exp-title {
+      flex: 1;
+    }
+
+    .exp-title h4 {
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .exp-title .company {
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .exp-date {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .exp-desc {
+      list-style: none;
+      margin-top: 0.8rem;
+    }
+
+    .exp-desc li {
+      color: var(--text-dim);
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .exp-desc li i {
+      color: var(--primary);
+      font-size: 0.8rem;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-section {
+      background: var(--bg-card);
+      border-radius: 2rem;
+      padding: 3rem;
+      margin: 3rem 0;
+      text-align: center;
+      border: 1px solid var(--border-glow);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.5rem;
+      background: rgba(100, 181, 246, 0.05);
+      border-radius: 1.5rem;
+      transition: 0.3s;
+    }
+
+    .contact-item:hover {
+      background: rgba(100, 181, 246, 0.15);
+      transform: translateY(-5px);
+    }
+
+    .contact-item i {
+      font-size: 2.5rem;
+      color: var(--primary);
+    }
+
+    .contact-item h3 {
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .contact-item p {
+      color: var(--text-dim);
+    }
+
+    /* ===== DOWNLOAD SECTION ===== */
+    .download-cv-section {
+      text-align: center;
+      margin: 4rem 0 2rem;
+    }
+
+    /* ===== MEDIA QUERY ===== */
+    @media screen and (max-width: 700px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-stats {
+        justify-content: center;
+      }
+
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        gap: 1.5rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-section {
+        padding: 2rem 1rem;
+      }
+    }
+
+    @media screen and (max-width: 450px) {
+      .container { padding: 0 1.2rem; }
+      .hero-content h1 { font-size: 2.2rem; }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border-glow);
+      padding: 2rem 0;
+      margin-top: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      color: var(--text-dim);
+    }
+
+    .social-links a {
+      color: var(--text-dim);
+      margin-left: 1.5rem;
+      font-size: 1.4rem;
+      transition: 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">LOUBNA M.</div>
+      <div class="nav-links">
+        <a href="#accueil">accueil</a>
+        <a href="#projets">projets</a>
+        <a href="#competences">compétences</a>
+        <a href="#contact">contact</a>
+      </div>
+      <a href="#" onclick="alert('Téléchargement simulé : placez votre fichier cv/Loubna_Mahrach_CV.pdf')" class="btn-cv">
+        <i class="fas fa-file-pdf"></i> Télécharger CV
+      </a>
+    </nav>
+
+    <!-- SECTION ACCUEIL -->
+    <header id="accueil" class="hero">
+      <div class="hero-content">
+        <h1>Loubna Mahrach</h1>
+        <span class="highlight">Computer Science · Full Stack & AI</span>
+        <p>
+          Étudiante en Master, passionnée par le développement web, l'IA et la gestion de projets. 
+          Je crée des solutions digitales innovantes, fonctionnelles et esthétiques.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-number">8+</span><span class="stat-label">projets</span></div>
+          <div class="stat-item"><span class="stat-number">3</span><span class="stat-label">stages</span></div>
+          <div class="stat-item"><span class="stat-number">2</span><span class="stat-label">mentions très bien</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code-illustration">
+          <i class="fas fa-code"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION PROJETS -->
+    <section id="projets">
+      <div class="section-header">
+        <i class="fas fa-rocket"></i>
+        <h2>projets récents</h2>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-flask"></i></div>
+          <h3>Gestion laboratoire RITM</h3>
+          <p>Plateforme pour laboratoire de recherche (réseaux, télécoms, multimédia).</p>
+          <div class="project-tags"><span>Spring Boot</span><span>React</span><span>MySQL</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-cart-shopping"></i></div>
+          <h3>E-commerce cuir</h3>
+          <p>Site vitrine + boutique pour blousons en cuir (PHP/MySQL).</p>
+          <div class="project-tags"><span>PHP</span><span>MySQL</span><span>JS</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-pie"></i></div>
+          <h3>Sondages en ligne</h3>
+          <p>Plateforme de votes temps réel (Node.js + Angular).</p>
+          <div class="project-tags"><span>Node.js</span><span>Angular</span><span>Socket.io</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-robot"></i></div>
+          <h3>Mini-jeu Python</h3>
+          <p>Jeu interactif en Python avec interface simple.</p>
+          <div class="project-tags"><span>Python</span><span>Pygame</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-network-wired"></i></div>
+          <h3>Routage dynamique</h3>
+          <p>Configuration RIP, OSPF, EIGRP sur routeurs Cisco.</p>
+          <div class="project-tags"><span>RIP</span><span>OSPF</span><span>EIGRP</span></div>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-docker"></i></div>
+          <h3>Docker Swarm</h3>
+          <p>Orchestration de conteneurs et virtualisation.</p>
+          <div class="project-tags"><span>Docker</span><span>Swarm</span><span>DevOps</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION COMPÉTENCES -->
+    <section id="competences">
+      <div class="section-header">
+        <i class="fas fa-cog"></i>
+        <h2>expertises & outils</h2>
+      </div>
+      <div class="skills-cloud">
+        <span class="skill-bubble">React JS</span>
+        <span class="skill-bubble">Node.js</span>
+        <span class="skill-bubble">PHP</span>
+        <span class="skill-bubble">Python</span>
+        <span class="skill-bubble">Java SE</span>
+        <span class="skill-bubble">Machine Learning</span>
+        <span class="skill-bubble">Deep Learning</span>
+        <span class="skill-bubble">Docker</span>
+        <span class="skill-bubble">Kubernetes</span>
+        <span class="skill-bubble">MySQL/Oracle</span>
+        <span class="skill-bubble">UML/Merise</span>
+        <span class="skill-bubble">Odoo</span>
+        <span class="skill-bubble">Figma</span>
+        <span class="skill-bubble">Trello</span>
+      </div>
+    </section>
+
+    <!-- SECTION FORMATION (distincte) -->
+    <div class="section-header">
+      <i class="fas fa-graduation-cap"></i>
+      <h2>formation</h2>
+    </div>
+    <div class="formation-grid">
+      <div class="formation-card">
+        <h4>Master Systèmes Distribués et Intelligence Artificielle </h4>
+        <div class="formation-place">EST Casablanca</div>
+        <div class="formation-mention">Mention Très Bien (2ème de la Promotion)</div>
+        <div class="formation-date"><i class="fas fa-calendar"></i> 2024-2025</div>
+      </div>
+      <div class="formation-card">
+        <h4>Licence Développement d'applications et Intelligence Artificielle</h4>
+        <div class="formation-place">EST Casablanca</div>
+        <div class="formation-mention">Mention Très Bien (2ème de la Promotion)</div>
+        <div class="formation-date"><i class="fas fa-calendar"></i> 2024-2025</div>
+      </div>
+      
+      <div class="formation-card">
+        <h4>DUT génie informatique</h4>
+        <div class="formation-place">EST Casablanca</div>
+        <div class="formation-mention">Mention Bien</div>
+        <div class="formation-date"><i class="fas fa-calendar"></i> 2022-2024</div>
+      </div>
+      
+      <div class="formation-card">
+        <h4>Baccalauréat en Sciences Physiques</h4>
+        <div class="formation-place">Groupe scolaire Sanaa</div>
+        <div class="formation-mention">Mention Très Bien</div>
+        <div class="formation-date"><i class="fas fa-calendar"></i> 2021-2022</div>
+      </div>
+    </div>
+
+    <!-- SECTION EXPÉRIENCES (distincte avec logos) -->
+    <div class="section-header">
+      <i class="fas fa-briefcase"></i>
+      <h2>expériences</h2>
+    </div>
+    <div class="experiences-grid">
+      <!-- Stage Inwi 2025 -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="company-logo">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <div class="exp-title">
+            <h4>Stage de Fin d'études</h4>
+            <span class="company">inwi</span>
+          </div>
+        </div>
+        <div class="exp-date"><i class="fas fa-calendar"></i> Mars - Juillet 2025</div>
+        <ul class="exp-desc">
+          <li><i class="fas fa-angle-right"></i> Développement d'une Plateforme de suivi des projets (Spring Boot + React JS)</li>
+        </ul>
+      </div>
+
+      <!-- Stage Inwi 2024 -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="company-logo">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <div class="exp-title">
+            <h4>Stage de Fin d'études</h4>
+            <span class="company">inwi</span>
+          </div>
+        </div>
+        <div class="exp-date"><i class="fas fa-calendar"></i> Avril - Juin 2024</div>
+        <ul class="exp-desc">
+          <li><i class="fas fa-angle-right"></i> Développement d'une Plateforme de suivi des projets (PHP + MySQL)</li>
+        </ul>
+      </div>
+
+      <!-- Stage 10gital.co -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="company-logo">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="exp-title">
+            <h4>Stage PFA</h4>
+            <span class="company">10gital.co</span>
+          </div>
+        </div>
+        <div class="exp-date"><i class="fas fa-calendar"></i> Juin - Juillet 2023</div>
+        <ul class="exp-desc">
+          <li><i class="fas fa-angle-right"></i> Création d'un site e-commerce</li>
+          <li><i class="fas fa-angle-right"></i> Mise en place des emails transactionnels</li>
+          <li><i class="fas fa-angle-right"></i> Configuration d'une solution de facturation Odoo</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="contact-section">
+      <div class="section-header" style="justify-content: center; margin-top: 0;">
+        <i class="fas fa-envelope"></i>
+        <h2>contactez-moi</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <h3>Téléphone</h3>
+          <p>+212 708787256</p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <h3>Email</h3>
+          <p>loubnamahrachl@gmail.com</p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Localisation</h3>
+          <p>Casablanca, Maroc</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION TÉLÉCHARGEMENT CV -->
+    <div class="download-cv-section">
+      <a href="#" onclick="alert('Téléchargement simulé : placez votre fichier cv/Loubna_Mahrach_CV.pdf')" class="btn-cv" style="font-size: 1.2rem; padding: 1rem 2.5rem;">
+        <i class="fas fa-download"></i> Télécharger mon CV (PDF)
+      </a>
+      <p style="color: var(--text-dim); margin-top: 1.2rem;">Version détaillée de mon parcours et compétences</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div>© 2026 Loubna Mahrach · Casablanca</div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+        <a href="#"><i class="fas fa-envelope"></i></a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
